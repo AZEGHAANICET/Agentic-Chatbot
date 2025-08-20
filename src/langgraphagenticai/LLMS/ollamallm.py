@@ -1,0 +1,17 @@
+import os
+import streamlit as st
+
+from langchain_ollama import ChatOllama
+
+
+class OllamaLLM:
+    def __init__(self, user_controls_input):
+        self.user_controls_input = user_controls_input
+
+    def get_llm_model(self):
+        try:
+            selected_ollama_model = self.user_controls_input["selected_ollama_model"]
+            llm = ChatOllama(model=selected_ollama_model, temperature=0.7)
+        except Exception as e:
+            raise ValueError(f"Error Occured with Exception: {e}")
+        return llm
